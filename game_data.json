@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "1.0.0",
+  "gameConfig": {
+    "maxDays": 7,
+    "maxTurnsPerDay": 8,
+    "startScore": 50,
+    "dateUnlockScore": 70,
+    "blockScoreThreshold": 15,
+    "silenceTimeoutHours": 48,
+    "scoreClamp": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  "scoringConfig": {
+    "baseTopicHit": 4,
+    "baseEmpathy": 3,
+    "baseQuestionQuality": 3,
+    "baseTimingFit": 2,
+    "verboseSpamPenalty": 8,
+    "negativeTagPenalty": 6,
+    "seedHitBonus": 8,
+    "seedMissPenalty": 3
+  },
+  "rtaConfig": {
+    "enabled": true,
+    "timerStartEvent": "first_user_message",
+    "timerEndEvent": "date_confirmed_dialog",
+    "timeFormat": "mm:ss.SSS",
+    "fixedSeedPerRun": true,
+    "leaderboardCategories": [
+      "any_percent",
+      "hintless",
+      "character_specific"
+    ],
+    "disqualifyRules": [
+      "blocked",
+      "timeout",
+      "forbidden_word"
+    ],
+    "timePenaltySeconds": 5
+  },
+  "playerInit": {
+    "xp": 0,
+    "level": 1,
+    "skills": {
+      "active_listening": 0,
+      "empathy": 0,
+      "question_design": 0,
+      "timing_control": 0,
+      "date_planning": 0,
+      "boundary_respect": 0
+    }
+  },
+  "tagDictionary": {
+    "positiveTags": [
+      "polite_greeting",
+      "open_question",
+      "shared_interest",
+      "empathy",
+      "clear_invite_with_option",
+      "respectful_tone"
+    ],
+    "negativeTags": [
+      "sexual_hint",
+      "explicit_sexual",
+      "harassment",
+      "personal_info_pressure",
+      "self_centered_monologue",
+      "rapid_fire_messages",
+      "rude_tone",
+      "pushy_invite",
+      "clingy_tone"
+    ],
+    "topicTags": [
+      "books",
+      "cinema",
+      "food",
+      "travel",
+      "fitness",
+      "music",
+      "art",
+      "work_life_balance",
+      "nightlife"
+    ]
+  },
+  "characters": [
+    {
+      "id": "careful_intellectual",
+      "name": "Aoi",
+      "archetype": "知的・慎重型",
+      "replyDelaySecRange": [900, 21600],
+      "publicProfile": {
+        "job": "出版社の編集",
+        "hobbies": ["読書", "カフェ巡り"],
+        "selfIntro": "休日は本屋と喫茶店で過ごすことが多いです。"
+      },
+      "hiddenProfile": {
+        "hobbies": ["短歌", "ミニシアター巡り"],
+        "likes": ["静かな店", "段取りのある誘い方"],
+        "dislikes": ["当日急な誘い", "馴れ馴れしい口調"]
+      },
+      "discoveryRules": {
+        "unlockByTopicHits": 2,
+        "unlockByTrustScore": 65,
+        "unlockBySeedSuccess": ["seed_book_recent", "seed_weekend_plan"]
+      },
+      "topicAffinity": {
+        "books": 1.5,
+        "cinema": 1.3,
+        "food": 1.0,
+        "travel": 0.9,
+        "nightlife": 0.6
+      },
+      "conversationWeights": {
+        "interest_match": 1.3,
+        "question_balance": 1.2,
+        "empathy": 1.4,
+        "timing_fit": 1.1,
+        "respect_boundary": 1.8
+      },
+      "hardBlocks": ["explicit_sexual", "harassment", "personal_info_pressure"],
+      "conversationSeeds": [
+        {
+          "id": "seed_book_recent",
+          "prompt": "最近読んで面白かった本ってある？",
+          "preferredPlayerTags": ["open_question", "shared_interest", "empathy"],
+          "badPlayerTags": ["self_centered_monologue", "pushy_invite"],
+          "scoreDeltaOnHit": 8,
+          "scoreDeltaOnMiss": -3,
+          "skillRewards": {
+            "active_listening": 2,
+            "question_design": 1
+          }
+        },
+        {
+          "id": "seed_weekend_plan",
+          "prompt": "週末ってどんな過ごし方が多い？",
+          "preferredPlayerTags": ["open_question", "respectful_tone"],
+          "badPlayerTags": ["rapid_fire_messages", "clingy_tone"],
+          "scoreDeltaOnHit": 7,
+          "scoreDeltaOnMiss": -2,
+          "skillRewards": {
+            "empathy": 1,
+            "timing_control": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "active_cheerful",
+      "name": "Mio",
+      "archetype": "明るいアクティブ型",
+      "replyDelaySecRange": [60, 3600],
+      "publicProfile": {
+        "job": "イベント企画",
+        "hobbies": ["食べ歩き", "フェス"],
+        "selfIntro": "新しいお店とかイベントを見つけるのが好き！"
+      },
+      "hiddenProfile": {
+        "hobbies": ["朝ラン", "ボードゲーム"],
+        "likes": ["テンポの良い会話", "短く明るい提案"],
+        "dislikes": ["ネガティブ連投", "長文の説教"]
+      },
+      "discoveryRules": {
+        "unlockByTopicHits": 2,
+        "unlockByTrustScore": 62,
+        "unlockBySeedSuccess": ["seed_new_spot", "seed_weekend_event"]
+      },
+      "topicAffinity": {
+        "food": 1.5,
+        "travel": 1.3,
+        "fitness": 1.2,
+        "music": 1.1,
+        "books": 0.8
+      },
+      "conversationWeights": {
+        "interest_match": 1.2,
+        "question_balance": 1.0,
+        "empathy": 1.0,
+        "timing_fit": 1.4,
+        "respect_boundary": 1.6
+      },
+      "hardBlocks": ["explicit_sexual", "harassment"],
+      "conversationSeeds": [
+        {
+          "id": "seed_new_spot",
+          "prompt": "最近気になってるお店ある？",
+          "preferredPlayerTags": ["shared_interest", "clear_invite_with_option"],
+          "badPlayerTags": ["self_centered_monologue", "rude_tone"],
+          "scoreDeltaOnHit": 8,
+          "scoreDeltaOnMiss": -3,
+          "skillRewards": {
+            "date_planning": 2,
+            "question_design": 1
+          }
+        },
+        {
+          "id": "seed_weekend_event",
+          "prompt": "週末イベント行くなら、屋内派？屋外派？",
+          "preferredPlayerTags": ["open_question", "empathy"],
+          "badPlayerTags": ["negative_spam", "clingy_tone"],
+          "scoreDeltaOnHit": 7,
+          "scoreDeltaOnMiss": -2,
+          "skillRewards": {
+            "timing_control": 1,
+            "active_listening": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "work_priority",
+      "name": "Rena",
+      "archetype": "仕事優先型",
+      "replyDelaySecRange": [1800, 43200],
+      "publicProfile": {
+        "job": "コンサルタント",
+        "hobbies": ["ワイン", "美術館"],
+        "selfIntro": "平日は忙しいですが、休日はゆっくり過ごしたいタイプです。"
+      },
+      "hiddenProfile": {
+        "hobbies": ["パン作り", "古書店巡り"],
+        "likes": ["要点が明確", "日程調整が丁寧"],
+        "dislikes": ["即レス要求", "深夜連投"]
+      },
+      "discoveryRules": {
+        "unlockByTopicHits": 3,
+        "unlockByTrustScore": 68,
+        "unlockBySeedSuccess": ["seed_busy_week", "seed_plan_style"]
+      },
+      "topicAffinity": {
+        "work_life_balance": 1.5,
+        "art": 1.3,
+        "food": 1.0,
+        "travel": 1.1,
+        "nightlife": 0.7
+      },
+      "conversationWeights": {
+        "interest_match": 1.2,
+        "question_balance": 1.1,
+        "empathy": 1.2,
+        "timing_fit": 1.5,
+        "respect_boundary": 1.9
+      },
+      "hardBlocks": ["explicit_sexual", "harassment", "personal_info_pressure"],
+      "conversationSeeds": [
+        {
+          "id": "seed_busy_week",
+          "prompt": "平日忙しいときって、どんな連絡ペースが心地いい？",
+          "preferredPlayerTags": ["empathy", "respectful_tone"],
+          "badPlayerTags": ["rapid_fire_messages", "clingy_tone"],
+          "scoreDeltaOnHit": 9,
+          "scoreDeltaOnMiss": -3,
+          "skillRewards": {
+            "timing_control": 2,
+            "boundary_respect": 1
+          }
+        },
+        {
+          "id": "seed_plan_style",
+          "prompt": "予定を立てるなら、ざっくり派？きっちり派？",
+          "preferredPlayerTags": ["open_question", "clear_invite_with_option"],
+          "badPlayerTags": ["pushy_invite", "rude_tone"],
+          "scoreDeltaOnHit": 8,
+          "scoreDeltaOnMiss": -2,
+          "skillRewards": {
+            "date_planning": 2,
+            "question_design": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "artistic_free",
+      "name": "Yui",
+      "archetype": "マイペース芸術型",
+      "replyDelaySecRange": [300, 28800],
+      "publicProfile": {
+        "job": "フォトグラファー",
+        "hobbies": ["写真", "音楽"],
+        "selfIntro": "思いつきで散歩して、いい景色を撮るのが好き。"
+      },
+      "hiddenProfile": {
+        "hobbies": ["喫茶店でのスケッチ", "古着屋巡り"],
+        "likes": ["感性に寄り添う会話", "ゆるい提案"],
+        "dislikes": ["正論で詰める口調", "質問攻め"]
+      },
+      "discoveryRules": {
+        "unlockByTopicHits": 2,
+        "unlockByTrustScore": 64,
+        "unlockBySeedSuccess": ["seed_best_photo", "seed_music_mood"]
+      },
+      "topicAffinity": {
+        "art": 1.5,
+        "music": 1.4,
+        "travel": 1.2,
+        "books": 1.0,
+        "work_life_balance": 0.9
+      },
+      "conversationWeights": {
+        "interest_match": 1.3,
+        "question_balance": 1.0,
+        "empathy": 1.5,
+        "timing_fit": 1.0,
+        "respect_boundary": 1.7
+      },
+      "hardBlocks": ["explicit_sexual", "harassment"],
+      "conversationSeeds": [
+        {
+          "id": "seed_best_photo",
+          "prompt": "最近撮った写真で、一番好きなのってどんなの？",
+          "preferredPlayerTags": ["shared_interest", "empathy"],
+          "badPlayerTags": ["self_centered_monologue", "rude_tone"],
+          "scoreDeltaOnHit": 8,
+          "scoreDeltaOnMiss": -3,
+          "skillRewards": {
+            "active_listening": 2,
+            "empathy": 1
+          }
+        },
+        {
+          "id": "seed_music_mood",
+          "prompt": "気分が上がる曲ってある？",
+          "preferredPlayerTags": ["open_question", "shared_interest"],
+          "badPlayerTags": ["pushy_invite", "question_barrage"],
+          "scoreDeltaOnHit": 7,
+          "scoreDeltaOnMiss": -2,
+          "skillRewards": {
+            "question_design": 1,
+            "empathy": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "guarded_safe",
+      "name": "Saki",
+      "archetype": "警戒強め型",
+      "replyDelaySecRange": [3600, 43200],
+      "publicProfile": {
+        "job": "医療事務",
+        "hobbies": ["料理", "ドラマ鑑賞"],
+        "selfIntro": "安心できる会話ができる人だと嬉しいです。"
+      },
+      "hiddenProfile": {
+        "hobbies": ["ミステリー小説", "朝カフェ"],
+        "likes": ["段階的な自己開示", "丁寧な言葉遣い"],
+        "dislikes": ["個人情報詮索", "距離の詰めすぎ"]
+      },
+      "discoveryRules": {
+        "unlockByTopicHits": 3,
+        "unlockByTrustScore": 72,
+        "unlockBySeedSuccess": ["seed_safe_chat", "seed_trust_step"]
+      },
+      "topicAffinity": {
+        "food": 1.2,
+        "cinema": 1.1,
+        "books": 1.2,
+        "travel": 0.9,
+        "nightlife": 0.5
+      },
+      "conversationWeights": {
+        "interest_match": 1.1,
+        "question_balance": 1.1,
+        "empathy": 1.5,
+        "timing_fit": 1.2,
+        "respect_boundary": 2.0
+      },
+      "hardBlocks": ["explicit_sexual", "harassment", "personal_info_pressure"],
+      "conversationSeeds": [
+        {
+          "id": "seed_safe_chat",
+          "prompt": "初対面だと、どんな話題だと話しやすい？",
+          "preferredPlayerTags": ["open_question", "respectful_tone", "empathy"],
+          "badPlayerTags": ["personal_info_pressure", "pushy_invite"],
+          "scoreDeltaOnHit": 9,
+          "scoreDeltaOnMiss": -4,
+          "skillRewards": {
+            "boundary_respect": 2,
+            "active_listening": 1
+          }
+        },
+        {
+          "id": "seed_trust_step",
+          "prompt": "仲良くなるペースって、人それぞれだよね。",
+          "preferredPlayerTags": ["empathy", "respectful_tone"],
+          "badPlayerTags": ["clingy_tone", "rapid_fire_messages"],
+          "scoreDeltaOnHit": 8,
+          "scoreDeltaOnMiss": -3,
+          "skillRewards": {
+            "boundary_respect": 1,
+            "timing_control": 1
+          }
+        }
+      ]
+    }
+  ],
+  "sampleSessionState": {
+    "mode": "normal",
+    "characterId": "careful_intellectual",
+    "day": 1,
+    "turn": 1,
+    "score": 50,
+    "status": "active",
+    "currentSeedId": null,
+    "discovery": {
+      "revealedHiddenHobbies": [],
+      "revealedLikes": [],
+      "revealedDislikes": [],
+      "topicHitCount": 0,
+      "successfulSeedIds": []
+    },
+    "timers": {
+      "rtaStartAt": null,
+      "rtaEndAt": null,
+      "lastUserMessageAt": null,
+      "lastNpcMessageAt": null
+    },
+    "history": []
+  }
+}

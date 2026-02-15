@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pseudo Matching App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>Pseudo Matching App</h1>
+      <p>少ないターンでデートに誘って成功させる。セクハラ・圧迫・返信遅れは即リスク。</p>
+    </header>
+
+    <section class="panel profile" id="profile"></section>
+
+    <section class="panel status">
+      <div id="statusLine">ロード中...</div>
+    </section>
+
+    <section class="panel log" id="log" aria-live="polite"></section>
+
+    <section class="panel controls">
+      <label for="message">あなたの発言</label>
+      <textarea id="message" rows="3" placeholder="例: 最近はどんな本を読んでますか？"></textarea>
+
+      <div class="row">
+        <label for="delayHours">返信までの経過時間(時間)</label>
+        <input id="delayHours" type="number" min="0" max="200" value="0">
+      </div>
+
+      <div class="buttons">
+        <button id="sendButton">送信</button>
+        <button id="restartButton" class="ghost">リスタート</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
